@@ -1,0 +1,12 @@
+/.lake/
+/lake-packages/
+/.venv/
+__pycache__/
+*.py[cod]
+*.log
+.DS_Store
+Thumbs.db
+
+/paper/*
+!/paper/moore-conjecture.tex
+!/paper/moore-conjecture.pdf

@@ -1,0 +1,893 @@
+\documentclass[a4paper,11pt,reqno]{amsart}
+\usepackage{amssymb}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{%
+ pdftitle={A counterexample to Moore's conjecture},
+ pdfauthor={Vasily Ionin, Artem Kuzminskiy, Roman Mikhailov, Artem Semidetnov},
+ pdfsubject={A proposed counterexample at the prime three},
+ pdfkeywords={Moore's conjecture, homotopy exponents, Goodwillie tower, transfer}}
+\setlength{\emergencystretch}{2em}
+\AtBeginDocument{%
+ \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+ \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+ \setlength{\belowdisplayshortskip}{5pt plus 2pt minus 1pt}}
+\allowdisplaybreaks[1]
+\widowpenalty=10000 \clubpenalty=10000
+\raggedbottom
+\newtheorem*{mainthm}{Theorem}
+\newtheorem*{mooreconj}{Moore's conjecture}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem*{liftlemma}{Lifting lemma}
+\newtheorem*{gaplemma}{Vanishing lemma}
+\newtheorem*{survivallemma}{Survival lemma}
+\numberwithin{equation}{section}
+\newcommand{\step}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\newcommand{\R}{\mathbb Z_{(3)}}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\HP}{\mathbb H P^2}
+\newcommand{\Sm}{\mathbb S}
+\newcommand{\lie}{\mathfrak l}
+\newcommand{\Li}{\mathcal L}
+\newcommand{\Ao}{\mathcal A}
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{H\mathbb F_3}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\cof}{\operatorname{cofib}}
+\newcommand{\fib}{\operatorname{fib}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\sk}{\operatorname{sk}}
+\newcommand{\BP}{\mathrm{BP}}
+\newcommand{\gr}{\operatorname{gr}}
+
+\title[A counterexample to Moore's conjecture]{A counterexample to Moore's conjecture}
+\author[V. Ionin]{Vasily Ionin}
+\author[A. Kuzminskiy]{Artem Kuzminskiy}
+\author[R. Mikhailov]{Roman Mikhailov}
+\author[A. Semidetnov]{Artem Semidetnov}
+\subjclass[2020]{Primary 55Q52. Secondary 55P35, 55Q15, 55T15}
+\keywords{Moore's conjecture, homotopy exponents, Goodwillie tower, transfer}
+\begin{document}
+
+\begin{abstract}
+We propose the four-cell complex $P^4(3^{12})\wedge\HP$ as a counterexample
+to Moore's exponent conjecture. This smash product of a Moore space with
+the quaternionic projective plane is rationally contractible. We argue that
+its homotopy groups contain elements of unbounded $3$-power order by comparing
+two bounds on a transfer. The Goodwillie tower of the identity relates
+these bounds to the homotopy of the fixed complex.
+\end{abstract}
+\maketitle
+
+
+\section*{Introduction}
+Let $Y$ be a simply connected finite CW complex. For a prime $p$, let
+$\exp_p(Y)$ be the least power of $p$ annihilating the $p$-primary torsion
+in all the homotopy groups of $Y$. Set $\exp_p(Y)=\infty$ if no such power
+exists. The space $Y$ is \emph{rationally elliptic} if
+$\bigoplus_{j\ge2}\pi_j(Y)\otimes\Q$ is finite dimensional. We use the formulation in
+\cite[Conj.~1.1]{Th}.
+
+\begin{mooreconj}
+For such a space $Y$ the following conditions are equivalent.
+\begin{enumerate}
+\item[\textup{(i)}] $Y$ is rationally elliptic.
+\item[\textup{(ii)}] $\exp_p(Y)$ is finite for some prime $p$.
+\item[\textup{(iii)}] $\exp_p(Y)$ is finite for every prime $p$.
+\end{enumerate}
+\end{mooreconj}
+
+We consider the implication from \textup{(i)} to \textup{(iii)} in the case
+where all rational homotopy groups vanish. Write $P^m(q)=S^{m-1}\cup_q e^m$
+and let $\HP$ denote the quaternionic projective plane with its usual basepoint.
+
+\begin{mainthm}
+The four-cell complex
+\[
+                 X=P^4(3^{12})\wedge\HP
+\]
+is rationally contractible and satisfies $\exp_3(X)=\infty$.
+For every $a\ge1$ there are arbitrarily large $j$ for which
+$\pi_j(X)$ contains an element of order $3^a$.
+\end{mainthm}
+
+Put $q=3^{12}$. The reduced cellular chains of $X$ are two copies of
+$\Z\xrightarrow{q}\Z$, in degrees $8,7$ and $12,11$. Thus
+\[
+ \widetilde H_j(X;\Z)\cong
+    \begin{cases}
+        \Z/q & j=7,11,\\
+        0 & \text{otherwise}.
+    \end{cases}
+\]
+By simple connectivity and the Hurewicz theorem, $X$ is contractible after
+rationalization and after localization at every prime different from $3$.
+Consequently each $\pi_j(X)$ is a finite $3$-group by finite generation.
+This proves \textup{(i)} and \textup{(ii)} for $X$. To disprove \textup{(iii)}
+it suffices to show that the orders are unbounded. They must then be unbounded
+above any prescribed degree, and taking multiples gives the exact orders stated.
+
+For the Moore space alone, Neisendorfer's bound gives
+$\exp_3(P^4(3^{12}))\le 3^{14}$ \cite[\S1]{N}. The quaternionic Hopf map
+$\nu:S^7\to S^4$ describes how two suspensions of this Moore space
+fit together in $X$ via the cofibre sequence
+\[
+ P^{11}(q)\xrightarrow{\,1\wedge\nu\,}P^8(q)\longrightarrow X .
+\]
+At the prime two, the calculation in \cite{IKMS} gives exponent $16$ for
+$\pi_{102}(P^{21}(4)\wedge\HP)$, twice the bound predicted by Barratt's
+conjecture. Moore's conjecture predicts the existence of a bound without
+specifying its value. The space must therefore stay fixed as the orders grow.
+
+
+\section{Reduction to two homotopy groups}\label{sec:reduction}
+
+We work at the prime $3$ and put $R=\R$. Write $\Sm$ for the local sphere
+spectrum and $M=\Sm/q$. Juxtaposition of spectra denotes smash product.
+We use homotopy coherent group actions and write $D_{\rm SW}$ for
+Spanier--Whitehead duality.
+
+The stable identity of $M$ is killed by $q$. Indeed, $\pi_1 M=0$, so
+restriction to the bottom cell embeds $[M,M]$ in $\pi_0 M=R/q$.
+This also bounds the stable homotopy of $X$ since $M$ is a smash factor
+of its suspension spectrum up to shift. We look for large orders in the
+homogeneous layers of the identity functor. There the symmetric group
+permutes the Moore factors, and a null homotopy on a single factor
+need not respect that action.
+
+For the $j$th derivative $\partial_j I$ of the pointed identity and the
+real permutation representation $\rho_j$ of $\Sigma_j$, put
+\[
+ \Li_j(T)=(\partial_j I\wedge T^{\wedge j})_{h\Sigma_j},
+ \qquad L(j)=\Sigma^{-1}\partial_j I\wedge S^{\rho_j}.
+\]
+Let $Q$ be the Thom spectrum constructed in \S\ref{sec:class}, with one
+cell in each dimension $4v$ for $v\ge0$. Write $Q_{<m}$ for its first $m$
+cells. In particular $Q_{<2}\simeq\Sigma^{-4}\Sigma^\infty\HP$.
+
+For an integer $d\ge1$ set
+\[
+ \begin{gathered}
+ D=8d,\qquad s=10D,\qquad n=3^s,\qquad a=28d-2,\qquad h=3^{a-1},\\
+ \ell=\binom{n-1}{2},\qquad k=\ell+h-1,\qquad e=n+4k,\qquad m_0=n^2 .
+ \end{gathered}
+\]
+The two groups that will detect large orders are
+\[
+             G_i=\pi_{e+i}\Li_n(\Sigma^{i+1}M Q_{<m_0}),\qquad i=0,1.
+\]
+To compare them, let $G=\Sigma_n$ and let $E=\F^s$ act regularly on the
+$n$ letters. Take $K=\sk_D EE$ in the homogeneous bar model. Define
+\[
+ B=\Sigma^{-n}L(n)\wedge S^{\rho_n},\qquad V=Q^{\wedge n},\qquad
+ A=L(n)\wedge(\Sigma Q)^{\wedge n}=\Sigma^n B V.
+\]
+Put $P=\pi_e A/\mathrm{tors}$. Let $\Lambda$ be the image of
+\[
+       \pi_e((K_+\wedge A)_{hE})\longrightarrow\pi_e(A_{hE})
+                 \xrightarrow{\ \tr\ }\pi_e A\longrightarrow P ,
+\]
+where the first map collapses $K$ and transfer to the trivial subgroup
+is the norm followed by evaluation.
+
+\begin{prop}[Detection]\label{prop:detect}
+There is a class $\gamma\in P^G$ such that, for every integer $t\ge0$,
+\[
+                3^t\gamma\in\Lambda\quad\Longrightarrow\quad t\ge d-4.
+\]
+\end{prop}
+
+\begin{prop}[Annihilators]\label{prop:force}
+For the class $\gamma$ constructed in \S\ref{sec:class} and any $u\ge0$,
+\[
+          3^uG_0=3^uG_1=0\quad\Longrightarrow\quad
+                       3^{2u}\gamma\in q^2\Lambda .
+\]
+\end{prop}
+
+\begin{prop}[Realization]\label{prop:real}
+For each $i=0,1$ there is an injection $G_i\hookrightarrow\pi_{j_i}(X)$.
+\end{prop}
+
+\begin{proof}[Proof of the theorem from the propositions]
+Suppose that $3^u$ kills $\pi_*X$. We may assume $u\ge12$.
+Propositions~\ref{prop:real} and~\ref{prop:force} give $3^{2u}\gamma\in q^2\Lambda$.
+Cancelling $q^2$ in the torsion-free module $P$ and applying
+Proposition~\ref{prop:detect} gives
+\[
+                       2(u-12)\ge d-4 .
+\]
+This is impossible for $d=2(u-12)+5$.
+\end{proof}
+
+We construct $\gamma$ from the multilinear Lie representation in \S\ref{sec:class} and prove the lower bound in
+\S\ref{sec:bound}. The two factors of $q$ come from the two boundary
+maps in \S\ref{sec:cube}, one for each of the groups $G_i$. The remaining task
+is to keep the incoming boundary in the Goodwillie tower from killing these
+classes. Section~\ref{sec:gap} gives the required vanishing in the Adams spectral
+sequence for suitably chosen suspensions. Section~\ref{sec:survival} uses it
+to make the boundary zero. Finally, \S\ref{sec:shifts} realizes all sufficiently
+large shifts as retracts after looping.
+
+\section{The class and its coefficient}\label{sec:class}
+We construct $\gamma\in P^G$ together with an $E$-invariant functional
+that takes a unit value on one coefficient of $\gamma$.
+
+\step{The Lie module}
+The partition complex model identifies $L(n)$ nonequivariantly with a wedge of zero-spheres, with $\pi_0 L(n)=\lie(n)$ the multilinear Lie module \cite[Cor.~4.26]{AB}. Thus $B_*=\pi_0B=\lie(n)\otimes\sgn$. The restriction of $\lie(n)$ to a letter stabilizer is regular. Left-normed brackets starting with that letter span by Jacobi and are independent by taking word coefficients with that initial letter.
+
+We need $\varphi\in\End_{R[E]}\lie(n)$ of unit trace. Use the genuine $E$-model
+$L=\Sigma^{-1}S^{\rho_n}\wedge D_{\rm SW}(\Sigma|\Pi_n|^\diamond)$, with $\Pi_n$ the proper nontrivial partitions and $\diamond$ unreduced suspension. For $H\le E$ of rank $r$ with $v$ orbits, $|\Pi_n|^H$ is a nonempty wedge of $(v+r-3)$-spheres \cite[Cor.~6.8]{AB}. Thus $\Phi^H L$ is a wedge of $(-r)$-spheres. All geometric fixed points of $Z=L\wedge D_{\rm SW}L$ are connective, so $\pi_0^E Z\to\pi_0\Phi^E Z$ is onto. Indeed, by induction over subgroups the proper-isotropy term in isotropy separation has connective fixed points, using its cells induced from proper subgroups. Lift a rank-one projector on $\Phi^E L$. The $E$-mark of its categorical trace is $(-1)^s$. The trivial mark, the trace on $\lie(n)$, agrees modulo 3 since all nonsingleton $E$-orbits have size divisible by 3.
+
+\step{Thom spectrum}
+Choose a 3-local section $i:S^5\to SU(3)$ of the projection with fibre $S^3$, using $\pi_4S^3=\Z/2$. Take $Q$ to be the Thom spectrum of
+\[
+ \Omega S^5\xrightarrow{\Omega i}\Omega SU(3)\longrightarrow
+ \Omega SU\simeq BU\longrightarrow BGL_1(\Sm).
+\]
+The Thom spectrum $X(3)$ on $\Omega SU(3)$ is an $E_2$-ring
+\cite[pp.~1--2]{B}. The $E_1$-map $Q\to X(3)$ splits on spectra. Multiplication gives $\Omega S^3\times\Omega S^5\simeq\Omega SU(3)$ and the first factor maps trivially into $BGL_1(\Sm)$ as an $E_1$-space by the James construction and $\pi_1\Sm=0$.
+
+The James filtration gives one cell of weight $j$ in degree $4j$. The generator on $S^4$ classifies the reduced quaternionic line up to a unit, by Bott periodicity and stability of $\pi_5 SU(3)$. Hence
+\[
+                C=Q_{<2}\simeq\cof(\nu:S^3\to\Sm)
+                \simeq\Sigma^{-4}\Sigma^\infty\HP,\qquad 3\nu=0 .
+\]
+We write $\BP$ for the Brown--Peterson spectrum. Use Hazewinkel coordinates \cite[Appendix~A2]{R} of weights $|v_j|=|t_j|=(3^j-1)/2$, with $\eta_Rv_1=v_1+3t_1$. We have $\BP_*Q=\BP_*[T]$ with coaction $T\mapsto t_1\otimes1+1\otimes T$. Indeed, the cells and concatenation give the polynomial algebra. Under $Q\to X(3)\to MU_{(3)}\to\BP$ a lift of the weight-one cell has unit $t_1$ coefficient. The map $Q\to\BP$ is nonzero on mod 3 homology in degree 4 by naturality of $\mathcal P^1$ on the bottom class of $C$ (pull back to $\mathbb CP^\infty$), and $v_1$ dies there. Normalize the lift to have image $t_1$ in $\BP_*\BP$. Its coproduct gives the coaction.
+
+Write $Y_i=T_i-T_n$, $Y_n=0$, $z=v_1+3T_n$, $z_i=z+3Y_i$. The Hurewicz map identifies
+\begin{equation}
+       P=B_*\otimes R[Y_1,\ldots,Y_{n-1},z]_k .\label{eq:lattice}
+\end{equation}
+Indeed $Y_i$ are primitive. In the remaining copy of $\BP_*[t_1]\subset\BP_*\BP$ primitives have the form $\eta_R f$ by the counit. A highest $v_j$ with $j>1$ would give an uncancelled power of $t_j$ over $\Q$, since $\eta_Rv_j=3t_j+\text{terms in lower }t$'s. Evaluation at $T_n=0$ gives integrality. The classes $Y_i,z_i$ are spherical by the equal attaching maps and the degree-three lift through $C$, respectively. Their ordinary homology images $T_i-T_n,3T_i$ determine these lifts. Products are realized by multiplication on $Q$, and rational Hurewicz detects the free quotient.
+
+\step{A Lie tensor}
+For $d_{ij}=u_i-u_j$ put
+\[
+ P_\sigma(d)=\frac{\prod_{i<j}d_{ij}}{\prod_{j<n}d_{\sigma(j),\sigma(j+1)}},
+ \qquad y_{ij}=Y_i-Y_j,\qquad b_{ij}=\frac{z_i^h-z_j^h}{3h}.
+\]
+Cancel before substitution. The $b_{ij}$ are integral since the coefficient of $y_{ij}^v z_j^{h-v}$ is $\binom{h-1}{v-1}3^{v-1}/v$. For the word functional $\epsilon_\sigma$ on $\lie(n)$ put
+\[
+ \gamma(\epsilon_\sigma)=\ell^{-1}[t]P_\sigma(y+tb),\qquad
+             [z^{h-1}]\gamma(\epsilon_\sigma)=P_\sigma(y).
+\]
+Here $\ell\equiv1\bmod 3$. Put $p_\sigma=P_\sigma/\Delta$ for $\Delta=\prod_{i<j}d_{ij}$. The rule $\epsilon_\sigma\mapsto p_\sigma$ is well defined. Indeed
+\[
+ \epsilon_{A1B}=(-1)^{|A|}\!\!\sum_{w\in\operatorname{Sh}(\operatorname{rev} A,B)}\!\!\epsilon_{1w},
+ \qquad
+ \frac1{d_{ab}d_{ac}}=\frac1{d_{ab}d_{bc}}+\frac1{d_{ac}d_{cb}} .
+\]
+The first identity follows by expanding the left brackets starting with 1, where each letter is appended or prepended with the corresponding sign. For paths reverse the edges preceding 1 and apply the second identity at each fork. This gives the same interleavings. Multiplication by $\Delta$ supplies the sign under relabelling. The $y+tb$ are differences, so $\gamma\in P^G$.
+
+\step{Extracting the coefficient}
+Divide $R[Y]_\ell$ by $\Delta(y)$ and quotient out the span of fractions with disconnected denominator graph. A connected denominator with more than $n-1$ edges has numerator of positive degree. Its edges span all differences, so cancel one edge termwise. This leaves reciprocal trees. Root at 1 and resolve forks by the same identity, increasing the sum of depths until only paths starting with 1 remain.
+
+For such a path $\sigma$, put $t_j=Y_1-Y_{\sigma(j)}$. Expand $(t_j-t_i)^{-1}=\sum_{r\ge0} t_i^rt_j^{-r-1}$ for $i<j$ and read the coefficient of $\prod_{j>1}t_j^{-1}$. Each vertex after 1 needs an earlier neighbour. This excludes every disconnected graph and every other path from 1. The chosen path gives 1 by successively taking $r=0$. Thus these paths are a basis in the quotient. The inverse sends $p_\sigma$ to $\epsilon_\sigma$ and gives a $G$-map $\mathcal R:\sgn\otimes R[Y]_\ell\to\lie(n)^\vee$ sending $P_\sigma$ to $\epsilon_\sigma$. Consequently the $E$-invariant functional
+\begin{equation}
+ \lambda(x)=\tr\big(\varphi(1\otimes\mathcal R)x\big)
+       \quad (x\in B_*\otimes R[Y]_\ell)
+ \quad\text{satisfies}\quad
+             \lambda([z^{h-1}]\gamma)=\tr\varphi\in R^\times .\label{eq:coefficient}
+\end{equation}
+
+\section{The lower bound on transfer}\label{sec:bound}
+We prove Proposition~\ref{prop:detect}. We divide the coefficient detected in
+\S\ref{sec:class} by $3^a$. Passing to ordinary chains uses at most
+$3d$ powers of $3$, and extending the test to the resulting cycle uses $24d+2$.
+The difference is $d-4$.
+
+Let $C^\bullet(U)$ denote the unnormalized $\BP$ cobar complex with differential $\delta$. Set $N=D+1$, $h_0=h-1$, $c=a+1$ and $R_c=R/3^c$.
+
+\step{Reduction to chains}
+For $y\in\Lambda$ we can find a cycle
+\[
+ x_j\in(C_j(K)\otimes B_*\otimes C^j(V)_k)_E,\qquad
+ \partial_K x_{j+1}=(-1)^{j+1}\delta x_j
+       \quad(0\le j\le D,\ x_{D+1}=0)
+\]
+such that $N_E\varepsilon x_0=3^\rho y$ in~\eqref{eq:lattice}, where $N_E=\sum_{g\in E}g$, $\varepsilon$ is augmentation and $\rho\le3d$.
+
+To see this, take the semicosimplicial diagram $S^f=\BP^{\wedge(f+1)}BV$, $0\le f\le N$, with unit insertions. There are unit-preserving self-maps of $Q$ and $\BP$ acting by $4^w$ on rational homology in weight $w$. For $Q$ use the James map of degree 4 on the generator, since $4\nu=\nu$. For $\BP$ use the strict isomorphism $[2]_F^{-1}(2Z)$ from $F(2X,2Y)/2$ to the universal typical law $F$, with inverse taken under composition. The source logarithm $\log_F(2Z)/2$ scales $v_j$ by $2^{3^j-1}$. Evaluation on this arrow is a left $\BP_*$-linear functional on $\BP_*\BP$, realized by a module map $\BP\wedge\BP\to\BP$ by freeness on monomials. Precompose with the left unit. The identity on $\pi_0$ gives the required unit homotopy.
+
+Taking external products with $1_B$ gives an endomorphism $\Psi$ of the diagram, since only unit insertions occur. By the cells and the free cooperations, $\pi_* S^f$ is $R$-free and concentrated in degrees divisible by 4, so the rational scalar gives the integral action. On each Postnikov layer this is equality of diagram maps since mapping spaces between Eilenberg--Mac Lane spectra in the same degree are discrete.
+
+Put $Z_w=\Tot_{\rm inj}^{N}\tau_{\le4w} S^\bullet$, $H_w=\fib(Z_w\to Z_{w-1})$, and $\T(U)=(K_+U)_{hE}$. The free cells of $K$ bound $\T(Z_w)$ above by $4w+D$. Thus
+\[
+       p(\Psi)=\prod_{j=1}^{D/4}(\Psi-4^{k-j})
+       \quad\text{kills}\quad \pi_{4k}\T(Z_{k-1})
+\]
+by successive exact sequences, starting at $w=k-D/4-1$. Map a representative of $y$ into $\T(Z_k)$ by the coaugmentation and apply $p(\Psi)$. The result lifts to $\T(H_k)$. Without $\T$, $\pi_{4k}H_k\to\pi_{4k}Z_k$ is an isomorphism onto the equalizer of the first cofaces and the map from $BV$ is Hurewicz. Thus the lift transfers to $p(4^k)y$. Up to a unit the multiplier is $3^\rho$ with
+\[
+             \rho=\sum_{j=1}^{D/4}(1+\nu_3(j))
+                 = D/4+\nu_3((D/4)!)\le 3d .
+\]
+On $H_k$ totalization is computed by alternating cofaces. Tensoring with the free chains of $K$ and taking coinvariants gives differential $\partial_K+(-1)^j\delta$ in bidegree $(j,f)$ of total degree $j-f$. Transfer sums the lifts of each cell and then augments. The last outgoing coface is present since $N=D+1$. This proves the reduction.
+
+\step{Translations}
+Let $D_i f=[x^i]f(T+x)$ on $C^\bullet(Q)$. In each weight $w$ take the dual chain complex $Z_w$ and define $\chi$ by
+\[
+ Z_{f,w}=\Hom_R(C^f(Q)_w/3^c,\Q/R),\qquad
+ \chi(f)=3^{-a}[v_1^{h_0}]f\big|_{T=v_{j>1}=0}\pmod R,\quad \chi\in Z_{0,h_0}.
+\]
+The differential is transposed and $z'D_i=z'\circ D_i$. We need
+\begin{align}
+ & H_*Z_w\xrightarrow{D_i}H_*Z_{w+i}\text{ is zero for }i>4(w+c-1),\label{eq:translation}\\
+ & \chi D_1\in\partial Z_{1,h},\qquad \chi D_i\text{ kills integral primitives for }i>0.\label{eq:primitive}
+\end{align}
+For~\eqref{eq:translation}, use the groupoid of typical laws with an object coordinate $T$ satisfying $T=t_1+T'$ on arrows. Restriction to $T=0$ is an equivalence. The arrow with $t_1=T$ and other $t_j=0$ gives a retraction by conjugation, and insertion of this natural isomorphism gives the cobar homotopy. Thus on cohomology translate from 0 to $x$ and return to 0. For a law $F$ and an arrow $g:H'\to F$ the new law and arrow satisfy
+\[
+ s_F(F_x(X,Y))=F(s_F(X),s_F(Y)),\qquad
+ s_F(g_x(Z))=g(s_{H'}(Z)),\qquad s_F(Z)=F(Z,xZ^3).
+\]
+Give a monomial $b x^i M$ with $M$ of weight $w$ in the original parameters the value $4(w+\nu_3 b)-i$. Lower bounds add under products. A nonlinear coefficient of degree $2w+1$ has $w\ge1$. In $s_F$ the terms beyond $Z+xZ^3$ have value at least $4w-2w\ge2$. After subtracting $s_F(X+Y)$ or $s_F(Z)$ the right sides have value at least 1. Indeed substitution costs at most $2w+1$ in a nonlinear term, and the pure cubic difference is divisible by 3 or cancels. If $J$ has value at least 1 and starts in degree 2, then
+$s_F(A+J)-s_F(A)-J$ has value at least 1 by expanding $x(3A^2J+3AJ^2+J^3)$. Its coefficient at each degree uses only lower coefficients of $J$. Induction gives the bound 1 on nonlinear coefficients of $F_x,g_x$.
+
+The law coefficients generate $\BP_*$ since modulo lower generators the coefficient of $X^{3^{j-1}}Y^{2\cdot3^{j-1}}$ is $-\binom{3^j}{3^{j-1}}v_j/3$ by the logarithm, a unit times $v_j$. Recover arrow parameters successively at $Z^{3^j}$ by subtracting earlier terms of the formal sum. Thus every transformed cochain has value at least 0. A term surviving modulo $3^c$ has $\nu_3 b\le c-1$, proving~\eqref{eq:translation} by exact duality.
+
+For integral primitives in~\eqref{eq:primitive} use $(v_1+3T)^{h-1+i}$ and
+$3^i\binom{h-1+i}{i}=3^i(h/i)\binom{h-1+i}{i-1}\in3^aR$.
+A primitive modulo $3^c$ has the form $\eta_R f$ involving only $t_1$, so $\eta_R f|_{t_1=0}=f$. This implies
+\[
+ f=\sum f_j(v_1)v_2^j,\qquad 3j f_j=0\bmod 3^c\quad(j>0).
+\]
+In fact at $t_1=0$ the first variables go to $v_1,v_2+3t_2$. For $m\ge3$, setting $t_1=\cdots=t_{m-2}=0$ fixes lower variables modulo 3 and gives
+\[
+ \eta_Rv_m\equiv v_m+v_1 t_{m-1}^3-v_1^{3^{m-1}}t_{m-1}\pmod3 .
+\]
+This follows by substitution in $3l_m=\sum_{j<m}l_jv_{m-j}^{3^j}$ and $\eta_Rl_m=\sum_{j=0}^m l_jt_{m-j}^{3^j}$ for the logarithm, $l_0=t_0=1$. In particular the change in $l_1v_{m-1}^3$ vanishes modulo 3. A highest $v_m$ would therefore produce degree $3\deg_{v_m} f$ in $t_{m-1}$, excluding even a difference linear in $t_2$. To see the divisibility at once, write an integral lift as $\sum f_j(v_1)v_2^j+g$ with every monomial of $g$ involving a higher variable. Let $d'$ be the minimum valuation among the coefficients of $g$ and those of $3j f_j$ for $j>0$. If $d'<c$, divide the difference at $t_1=0$ by $3^{d'}$ and reduce modulo 3. The sum contributes only a linear term in $t_2$, since $\nu_3(3^b\binom{j}{b})\ge\nu_3(j)+2$ for $b\ge2$. The highest-variable test forces $g/3^{d'}=0\bmod3$. Then the linear term is nonzero by minimality and independence of the powers of $v_2$, a contradiction.
+
+In weight $h$, set $t_1=T$, $v_{j>1}=t_{j>1}=0$. Only $f_0$ and $f_1v_2$ can contribute to the linear term. The first gives a multiple of $3h=3^a$ and $3^{c-1}\mid f_1$. Thus $\chi D_1$ kills the kernel of the first cobar differential modulo $3^c$, proving~\eqref{eq:primitive} by injectivity of $\Q/R$.
+
+\step{Extending the functional}
+Write
+\[
+ J=\lfloor3N/2\rfloor=12d+1,\qquad b=c+2J,\qquad m=3^b,\qquad b+c=s .
+\]
+The transfer uses only $x_0$, but $\delta x_0=-\partial_K x_1$ can be nonzero. We extend the test $\chi$ far enough to use all the cycle equations.
+
+The divided power algebra $\Gamma=\bigoplus RD_j$, $D_iD_j=\binom{i+j}{i}D_{i+j}$, is
+$R[\xi_i:i\ge0]/(\xi_i^3-3\xi_{i+1})$ with $\xi_0=D_1$ and $\xi_i$ a unit times $D_{3^i}$. Cubing $D_{3^i}$ gives one ternary carry, and digit products without carries have unit coefficients. Resolve $\Gamma_v=\Gamma/(\xi_i:i\ge v)$ by $T_v$ with exterior $e_i$ and divided $f_i^{[j]}$ for $i\ge v$, of degrees $1,2j$ and weights $3^i,j3^{i+1}$. Put
+\[
+ \partial e_i=\xi_i,\qquad
+ \partial f_i^{[j]}=(3e_{i+1}-\xi_i^2e_i)f_i^{[j-1]}\quad(j>0).
+\]
+Modulo 3 this is a tensor product of periodic resolutions. Exactness follows weightwise by finiteness and freeness over $R$. Form the cone $E_v$ of $\xi_0$ by adjoining copies $\widehat y$ of degree and weight one higher, with $\partial\widehat y=\xi_0 y-\widehat{\partial y}$. Let $I$ be spanned over $\Gamma$ by $1,\widehat1$. We claim there is a $\Gamma$-linear chain map
+\begin{equation}
+                (E_b)_{\le N}\longrightarrow Z,\qquad
+            1\longmapsto 3^{2J}\chi,\qquad\text{weight shift }h_0 .\label{eq:extension}
+\end{equation}
+On $I$ take $1\mapsto\chi$ and send $\widehat1$ to a chain bounding $\chi D_1$ by~\eqref{eq:primitive}.
+
+\step{The comparison maps}
+For a generator outside $I$ let $i$ be its highest position, counting $e_i,f_{i-1}$ at position $i$ and ignoring the hat. Move the top factors to the left with the Koszul sign. On $T_{v+1}\to T_v$ put $H(e_if_{i-1}^{[j]}z)=f_{i-1}^{[j+1]}z$ for $z$ of lower positions, and zero otherwise. Then $C_v=3\,\mathrm{incl}-\partial H-H\partial$ acts by 3 on $1$ and its only possible nonzero terms in positive degrees are
+\[
+ e_i z\longmapsto \xi_{i-1}^2e_{i-1}z-\xi_i H(z),\qquad
+ f_{i-1}z\longmapsto \xi_{i-1}^2 H(e_{i-1}z).
+\]
+Indeed the terms with $\partial z$ cancel, as do those with remaining top divided powers. Use the same matrix on both cone copies. Each step lowers height and loses weight $3^i$ or $2\cdot3^{i-1}$, in the latter case dropping exactly one position. Thus $C_v C_{v+1}$ acts by 9 on $I$ and elsewhere
+\begin{equation}
+                 i'\le i-2,\qquad 8\cdot3^{i-2}\le w-w'\le4\cdot3^{i-1}.\label{eq:comparison}
+\end{equation}
+
+\step{The number of steps}
+For a generator outside $I$ let $r,w$ be its degree and weight including any hat, and let $\epsilon$ record the presence of $e_i$. Set
+\[
+     \theta=\frac{3w}{2\cdot3^i},\qquad \sigma=\lfloor \theta\rfloor-\epsilon,
+          \qquad L=\lfloor(3r-\sigma)/2\rfloor .
+\]
+Each exterior factor contributes at most $1/2$ to $\theta-\epsilon$, and each divided power unit contributes $3/2$ or less for two degrees. Thus $0\le \sigma\le r$ and $1\le L\le J$ through degree $N$.
+
+The differential strictly lowers $L$ outside $I$. Indeed $r$ drops by one and $\theta-\epsilon$ drops by at most one. At the old height only removing $e_i$ costs more than one, namely $3/2$, offset by losing its indicator. The only way to gain a top indicator at fixed height is $f_{i-1}\mapsto 3e_i$, at no weight cost. If height drops, rescaling the surviving weight adds at least one to $\theta$, covering any new indicator.
+
+For the double comparison write $\theta',\epsilon'$ for the output data. A top exterior factor can disappear but cannot be created. If the indicator stays fixed both weight drops are the smaller ones. Otherwise~\eqref{eq:comparison} applies with $\epsilon-\epsilon'=1$. In either case
+\[
+ \theta-\epsilon+\epsilon'
+       \le \frac43+\frac{\theta'}{9}.
+\]
+For $z=\lfloor\theta'\rfloor\ge1$ this is less than $(13+z)/9$, at most $z+1$ and at most $z-1$ if $z\ge3$. Thus the integral correction $\sigma$ never decreases and gains at least two for $w'\ge2\cdot3^{i'}$. Hence $L$ cannot increase, with equality only for $w'<2\cdot3^{i'}$. Since $w'\equiv0,1\bmod 3^v$, equality implies
+\begin{equation}
+ w-w'\ge8\cdot3^{i'}\ge4(w'+3^v-1)>4(w'+h_0+c-1)\label{eq:gain}
+\end{equation}
+by $3^v\ge3^c=9h$.
+
+Start at $v=c$. Given $F$ below level $L$ and on $I$, use $F C$ there at index $v+2$ with $C=C_v C_{v+1}$. For a new generator $y$ write $Cy=z+\sum a_j y_j$, with $z$ below this level and $y_j$ at level $L$. Then
+\[
+          F C\partial y=\partial Fz+\sum a_j F(\partial y_j).
+\]
+Each $F(\partial y_j)$ is a cycle of weight $w(y_j)+h_0$. Each $a_j$ is a multiple of $D_{w(y)-w(y_j)}$, so~\eqref{eq:translation} and~\eqref{eq:gain} make these terms boundaries. Choose a bounding chain for $F C\partial y$ and extend freely. After $J$ steps the value on 1 is $9^J \chi$, as required.
+
+\step{Writing the norm in terms of translations}
+Put $W=R[X_1,\ldots,X_n]=R[Y,T']$, $T'=X_n$, $Y_i=X_i-X_n$, and let $P_m$ have $T'$-degree $<m$. Write $D_i^W$ for simultaneous divided translation of the $X_j$. On $B_*\otimes W_\ell$ set
+\[
+ \Omega f=\sum_i f(Y,-Y_i),\qquad \omega_n(f)=\lambda(f(Y,0)),\qquad
+                    \omega=\lambda\Omega=N_E\omega_n ,
+\]
+since $E$ acts simply transitively on letters and fixes $\lambda$. On $P_m$ modulo $3^c$ we have $\Omega=\sum_{j=1}^{m-1}\Phi_jD_j^W$ with $G$-equivariant $\Phi_j$ taking values in $R_c[Y]$. Indeed put
+\[
+ S(U)=\prod_i(1+Y_i/U),\; A((T')^v)=[U^{-1-v}]S(U),\quad
+ d_j=[U^{-j}]S(U+T')^{-1},\; \Phi_j(f)=-A(d_{j-1}f),
+\]
+extending $A$ over $R_c[Y]$. For $w=Y_{g(n)}$ we have
+$(gS)(U+w)=S(U)(1+w/U)^{-n}\equiv S(U)\bmod U^{-2m}$
+since $\nu_3\binom{-n}{j}\ge s-\nu_3(j)\ge c$ for $0<j<2m$. Hence $gA((T')^v)=A((T'+w)^v)$ for $v\le2m-2$, and $d_j$ is invariant for $j<2m$. This covers all products used here. Differentiate $S(U)=1+A((U-T')^{-1})$. Since $n=0$ in $R_c$,
+\[
+   \sum_i(U+Y_i)^{-1}=S'(U)/S(U)
+              =-A\Big(\sum_{j\ge1}d_{j-1}(U-T')^{-j-1}\Big).
+\]
+Taking $[U^{-1-v}]$ gives the asserted formula for $\Omega((T')^v)$. With $\beta_i=\lambda\Phi_i$ for $3\mid i$ and $\beta_1=\lambda\sum_{3\nmid i,\,0<i<m}i^{-1}\Phi_iD_{i-1}^W$, the identity $D_{i-1}D_1=iD_i$ gives on $B_*\otimes(P_m)_\ell$
+\begin{equation}
+         \omega=\beta_1D_1^W+\sum_{0<i<m,\ 3\mid i}\beta_iD_i^W
+                \pmod {3^c}.\label{eq:norm}
+\end{equation}
+
+For $3\mid i$, $\beta_i$ extends to an integral invariant functional on $B_*\otimes W_{\ell-i}$. In fact the graded dual $W^\vee$ is free over $\Gamma$ on the dual of $R[Y]$ at $T'=0$, and $\Gamma_b\otimes_\Gamma W^\vee=P_m^\vee$. Tensor the augmented resolution $T_b$ with $W^\vee$, take weight $w=\ell-i\equiv1\bmod3$ and dualize over $R$. The resulting finite exact sequence starts with $(P_m)_w\to W_w$ and continues with sums of $W_{w-jm}$. All the $W_{w-jm}$ are $R[E]$-free since the stabilizer order of a monomial divides its degree. Splitting from the right gives an $E$-retraction onto $(P_m)_w$. Compose with it and lift invariantly on a free orbit basis of $B_*\otimes W_w$.
+
+\step{Evaluation}
+Substitution $T_i=T+X_i$ gives an $E$-map $C^\bullet(V)\to C^\bullet(Q)\otimes W$. Translation of $T$ on its image agrees with simultaneous translation in $W$, giving a pairing
+\[
+ (B_*^\vee\otimes Z\otimes_\Gamma W^\vee)_k
+        \longrightarrow\Hom_R(B_*\otimes C^\bullet(V)_k,\Q/R).
+\]
+Subtract the integral terms of~\eqref{eq:norm} from $\omega$ and denote the result by $\Xi$. In the two-term complex $\Gamma_b\{1\}\xrightarrow{\xi_0}\Gamma_b$ (braces raise weight), tensored over $\Gamma$ with $W^\vee$ and over $R$ with $B_*^\vee$, $1\otimes\Xi$ is the boundary of the invariant $\beta_1$ modulo $3^c$.
+
+The map from the full cone $E_b$ to this two-term complex remains surjective with acyclic kernel after tensoring and reducing. Indeed $W^\vee$ is free over $\Gamma$ and the comparison cone is finite free and exact over $R$ in each weight. Lift $\beta_1\varepsilon$ and correct its boundary in the kernel. Continuing there on free $R[E]$-bases gives equivariant maps $\eta_j$ from $C_j(K)$ to degree $j+1$ of the tensored cone with
+\[
+ \partial\eta_0=(1\otimes\Xi)\varepsilon,\qquad
+ \partial\eta_j=-\eta_{j-1}\partial_K\quad(1\le j\le D).
+\]
+Each right side after the first is a cycle in the kernel since $\varepsilon\partial_K=0$. Only degrees through $D+1=N$ occur. Apply~\eqref{eq:extension} and the pairing. Then $3^{2J}(\chi\otimes\Xi)\varepsilon$ on $x_0$ equals $\eta_0(\delta x_0)$, with $\eta_j$ now denoting the paired maps. The cycle equations give
+$\eta_j(\delta x_j)=(-1)^j\eta_{j+1}(\delta x_{j+1})$, ending in zero since $\delta x_D=0$. To restore each integral term, apply $\varepsilon$ and $\beta_i$ after substitution in $x_0$. Invariance permits passage to coinvariants and $\varepsilon\partial_K x_1=0$ gives an integral primitive on $Q$ of weight $h_0+i$. Move $D_i^W$ to $T$ and apply~\eqref{eq:primitive}.
+
+Thus $3^{2J}\chi\otimes\omega$ vanishes. On primitives $\chi\otimes\omega_n=3^{-a}\lambda[z^{h_0}]\bmod R$ since $X_n=0$ sends $z$ to $v_1+3T$. The norm in $\omega=N_E\omega_n$ is exactly the one in $N_E\varepsilon x_0=3^\rho y$. Taking $y=3^t\gamma$ gives by~\eqref{eq:coefficient}
+\[
+        3^{t+\rho+2J-a}\tr\varphi\in R,\qquad
+        t\ge a-\rho-2J\ge(28d-2)-3d-(24d+2)=d-4 .
+\]
+This proves Proposition~\ref{prop:detect}.\hfill$\square$
+
+\section{Two transfers from a Moore cube}\label{sec:cube}
+We prove Proposition~\ref{prop:force}. First $G_0$ forces a multiple of
+$\gamma$ into the transfer image from $G$. Then $G_1$ lets us replace
+that image by the one from $E$ with the prescribed skeleton $K$.
+
+Let $M^\vee=D_{\rm SW}M\simeq\Sigma^{-1}M$. Put
+\[
+ U=\fib((M^\vee)^{\wedge n}\to\Sm),\qquad
+ W=\fib(\Sm\to M^{\wedge n}),\qquad \xi:W\to\Sm .
+\]
+The maps project onto the all-top cell and include the all-bottom cell. Thus $D_{\rm SW}W=\Sigma U$. In $U$ the column with one bottom cell is a quotient $\bigvee_n S^{-1}$. We call the components there after transfer the coordinates. Orient the boundary by $q$.
+
+Let $F=G$ or $E$. For a connective $F$-spectrum $Z$ let $C'_*$ be a nonnegative projective model of its ordinary chains over $R[F]$. Set $W_0=H_0C'$, $V_0=R^n$ on letters $u_i$, $\delta=(\sum u_i)\wedge-$ and $B_0=q/9=3^{10}$.
+
+\begin{liftlemma}
+Suppose there are chains
+\begin{equation}
+ x_j\in(C'_{j-1}\otimes\Lambda^j V_0)_F,\qquad
+      \partial x_{j+1}=(-1)^jB_0\delta x_j\quad(1\le j<n).\label{eq:cycle}
+\end{equation}
+Then $\pi_{-1}((Z\wedge U)_{hF})$ contains a class whose coordinates are the ordinary norm of the image of $x_1$ in $(W_0\otimes V_0)_F$.
+\end{liftlemma}
+
+\begin{proof}
+Put $H=\HH$ and filter the local sphere by
+\[
+ T_t=\Tot\tau_{\ge t}H^{\wedge(\bullet+1)},\qquad
+ \mathcal S_t=\Sm\times_{T_0}^h T_t .
+\]
+Connective covers multiply with indices added and totalization is lax symmetric monoidal. Thus $\mathcal S$ is a commutative filtered ring with $\mathcal S_t=\Sm$ for $t\le0$. The filtration of $T_0$ is complete by commuting limits, and $T_0$ is the 3-completed sphere by Adams convergence \cite[Thm.~2]{L}. Indeed the integral and local spheres give the same cosimplicial resolution here. The normalized cobar gives $\pi_i\gr_t T=\Ext_{\Ao}^{t-i,t}(\F,\F)$ for the Steenrod algebra $\Ao$. Length is at most $t$, stem zero consists of the word in $\tau_0$, and stem one vanishes since there is no degree-two letter. Thus $T_0/T_t$ is connective with $\pi_1=0$ and $\pi_0$ of order $3^t$. These finite quotients have surjective transitions on $\pi_0$ and finite groups in each degree, so $\Z_3=\pi_0T_0$ surjects onto their $\pi_0$. Consequently $\mathcal S_t$ is connective with $\pi_0=3^tR$ and has the same positive groups as $T_t$ since positive local sphere stems are finite.
+
+In positive stem $i$ a nonzero layer requires $t\le4i/3$. Indeed the augmentation ideal $I$ of $\Ao\otimes_{\Lambda(\beta)}\F$ starts in degree 4 and is free over $\Lambda(\beta)$. On the dual, the Bockstein is the Koszul differential $\bar\tau_j\mapsto\pm\zeta_j$ on conjugate Milnor generators for $j\ge1$, leaving only constants. By the Hopf tensor identity $(\Ao\otimes_{\Lambda(\beta)}\F)\otimes I^{\otimes j}$ is free over $\Ao$ for $j>0$, while for $j=0$ change of rings contributes only stem zero. Dimension shifting along the augmentation sequence gives $\Ext^{r,t}$ in positive stem as a quotient of $\Hom_{\Ao}(I^{\otimes r},\Sigma^t\F)$, so $t\ge4r$. Thus for $t\ge2(j-1)$ all layers vanish in positive stems through $j-1$. Completeness gives
+\begin{equation}
+ \pi_i\fib(\mathcal S_{2(j-1)}\to H(3^{2(j-1)}R))=0\qquad(i\le j-2).\label{eq:filtration}
+\end{equation}
+
+Write $\mathcal S\{r\}_f=\mathcal S_{f-r}$. Form the $n$-cube of the arrow
+$\mathcal S\{2\}\xrightarrow{q}\mathcal S$ over $\mathcal S$, using $q\in\pi_0\mathcal S_2$. Replace the initial vertex by zero and take the total fibre at index $2(n-1)$. Forgetting filtration maps this to $U$, since the original total fibre was the tensor power of the fibre and removing the initial vertex removes its all-top quotient. Shifts add, so a $j$-subset has vertex $\mathcal S_{2(j-1)}$ and contributes its $j$-fold desuspension.
+
+Take the zeroth Postnikov section vertexwise. After smashing with $Z$ and taking orbits the comparison fibre has zero $\pi_{-2}$ in every column by~\eqref{eq:filtration}, hence on the total fibre. This gives surjectivity on $\pi_{-1}$, with an isomorphism in column one where $\mathcal S_0=\Sm$. The projected cube is an ordinary diagram of modules since maps between degree-zero Eilenberg--Mac Lane spectra form discrete spaces. Its edge $3^{2(j-1)}R\xrightarrow{q}3^{2j}R$ has coefficient $B_0$ in these bases. Total fibre in chains uses alternating subset signs, giving $\delta$ and the exterior permutation action. Diagonal tensor with $\Lambda^j V_0$ preserves projectivity, so ordinary coinvariants suffice. In total degree $v-j$ the differential is $\partial+(-1)^v B_0\delta$. Its degree $-1$ cycles give~\eqref{eq:cycle}, with ordinary norm as transfer in column one.
+\end{proof}
+
+\step{A cycle for $G$}
+Let $J_0=\langle T_i-T_j,3T_i\rangle\subset R^n$ and
+$U_0=\fib(\bigvee_n\Sm\xrightarrow{\rm fold}\Sm\to\Sm/3)$.
+Nonequivariantly this is a wedge of zero-spheres with $\pi_0=J_0$. There is a $G$-map $\Sigma^4U_0\to C^{\wedge n}$ inducing this inclusion in degree 4. Indeed the one-top cells attach by fold followed by $\nu$, which factors through $\Sigma^3\Sm/3$. The resulting null homotopy on $\Sigma^3U_0$ gives the map into the cofiber.
+
+With $\mathcal C(k)$ the ordered little disks, take
+\[
+ Z=B\wedge\Sigma^{-4k}
+       \big(\mathcal C(k)_+\wedge(\Sigma^4 U_0)^{\wedge k}\big)_{h\Sigma_k}.
+\]
+Multiplication in $X(3)^{\wedge n}$ followed by the retraction onto $V$ gives a $G$-map $\Sigma^e Z\to A$. On $\pi_0$ this identifies $B_*\otimes\Sym^k J_0$ with~\eqref{eq:lattice} after quotienting the target by torsion. Indeed evaluate at horizontal disks using the $E_1$ inclusion of $Q$ and the ordinary homology basis in $Y_i,3T_n$. Let $w$ correspond to $\gamma$. The module $W_0$ is free over a letter stabilizer by the regular Lie basis.
+
+Identify little disks with configurations of centres in the plane up to equivariant equivalence, since the radius choices are convex. The ordinary chains of $Z$ are modelled by $B_*\otimes N$ where
+\[
+ N=C_*(\operatorname{Conf}_k(\mathbb C);R)\otimes_{R[\Sigma_k]}J_0^{\otimes k}.
+\]
+Indeed the configuration chains are free, the shifts are even and after ordinary base change $B,U_0$ reduce equivariantly to degree-zero homology by truncation.
+
+\step{A chain map into the configuration space}
+Resolve $\Sym^k J_0$ by
+\[
+ D_t=\bigoplus_{\substack{m_1+\cdots+m_u=k\\m_i>0,\ u=k-t}}
+           \Lambda^{m_1}J_0\otimes\cdots\otimes\Lambda^{m_u}J_0 .
+\]
+Split block $r$ into two nonempty ordered parts by all unshuffles, with sign $(-1)^{r-1}$ times the unshuffle sign. This is the dual of the weight-$k$ reduced bar of $\Lambda(J_0^\vee)$, reindexed by $t$. Its Tor is free and concentrated in bar length $k$, by tensoring the one-generator resolutions with differential multiplication by the generator and using graded signs. Duality is exact here since chains and homology are free in each weight. At $t=0$ the relations are adjacent commutations.
+
+We construct a $G$-map $D\to N\otimes\Q$ inducing the identity on $H_0$, with denominator dividing $3^{\lfloor t/2\rfloor}$ in degree $t$. Temporarily distinguish all positions. In each block choose an auxiliary order independent of its written order. For an ordered partition $P$ let $p_P$ place each point at $r+\mathrm i s$ for its block number $r$ and auxiliary rank $s$ within that block. Restrict the auxiliary orders under splitting. Set
+\begin{equation}
+ c(P)=p_P\quad(t=0),\qquad
+ c(P)=p_P * c(\partial P)\quad(t>0),\label{eq:cone}
+\end{equation}
+where $\partial P$ is the signed sum of splits above and $*$ cones each simplex linearly with the new vertex first. On a flag of refinements real differences never reverse sign. If an interpolated real difference vanishes, the two points share a block at every vertex of positive weight, where their imaginary differences have the same strict sign. Thus every cone lies in the configuration space.
+
+The cone formula gives $\partial c(P)=c(\partial P)$ by induction, since $\partial^2P=0$ and in degree one the two endpoints have opposite signs. Average over the auxiliary orders. On each split the two restricted orders are independent and uniform by counting interleavings. Thus averaging preserves the boundary formula. It gives alternation by induction, since the sign of reordering a block is the product of the induced signs on the parts and the change of unshuffle sign. Tensor with the letters and pass to coinvariants. This gives the stated map since singleton blocks give a fixed configuration and
+$\sum\nu_3(m_i!)\le\sum(m_i-1)/2=t/2$.
+
+\step{The two cycles}
+Let $P_\bullet$ be normalized chains on tuples of letters with deletion faces and repetition degeneracies. This resolves $R$ by contraction to a vertex. For $G$ take $C'=P_\bullet\otimes B_*\otimes N$. Both $C'$ and $P_\bullet\otimes W_0$ are termwise projective by induction from tuple stabilizers, which fix a letter. Lift the identity of $W_0$ to a chain map
+\[
+ P_\bullet\otimes W_0\longrightarrow P_\bullet\otimes B_*\otimes D
+                       \longrightarrow C'\otimes\Q .
+\]
+The first arrow exists integrally by projectivity since its target resolves $W_0$. The second uses~\eqref{eq:cone}. The composite $f$ has denominator dividing $3^{\lfloor t/2\rfloor}$ in degree $t$. For $E$ take $C'=P_\bullet=C_*(EE;R)$.
+
+In both cases norm on projectives identifies $(C'_v\otimes\Lambda^jV_0)_F$ with $\Hom_{R[F]}(\Lambda^jV_0,C'_v)$ using the exterior basis. Then $\delta$ precomposes with oriented simplex boundary. Send a simplex to its sorted tuple with sorting sign and average over $F$ to get a rational chain map $L_F$ to $P_\bullet$. For $G$ this is alternation divided by $j!$. For $E$ sort lexicographically. Only the coordinates of first differences affect the order after translating back. Each increases the number of distinct prefixes, so the denominator divides $3^{\min(s,j-1)}$.
+
+In degree $j-1$ use
+\[
+ M_G=f(L_G\otimes w),\qquad M_E=L_E,\qquad
+ x_j\longleftrightarrow (-1)^{j(j-1)/2} B_0^{j-1}M_F .
+\]
+These are integral since $\nu_3(j!)+\lfloor(j-1)/2\rfloor\le j-1$. The sign ratio is $(-1)^j$, giving~\eqref{eq:cycle}. Vertices give constant coordinates $w$ and 1. For $G$ we obtain $c^{(0)}\in\pi_{-1}((ZU)_{hG})$.
+
+For $E$ we must stay on $K$. When $j>D+1$, $B_0^{j-1-D}\mid x_j$ since $B_0^D=n$. In each bar degree choose a free orbit basis. On its copies of the exterior algebra contraction $\iota$ at a fixed letter gives $\delta\iota+\iota\delta=1$. In the highest remaining column $\delta x_j=0$ by~\eqref{eq:cycle} and torsion-freeness. Subtract the total boundary of $(-1)^{j-1}\iota x_j/B_0$. This removes that column and preserves divisibility in the preceding one. Repeat down to $D+1$, leaving the first column unchanged. Apply~\eqref{eq:cycle} with $Z=\Sigma^\infty K_+$ to obtain $c^{(1)}\in\pi_0((K_+D_{\rm SW}W)_{hE})$.
+
+\step{Using the two annihilators}
+Write $\Lambda_\infty^+,\Lambda_K^+$ for the transfer images from $G$ and from $E$ with parameter $K$ in $\pi_e A$ before removing torsion. Let $\gamma'$ be the image of $w$. We may use all of $Q$ to compute $G_i$ since $4m_0>e+1$ and all other factors after the indicated shifts are connective. Hence
+\[
+ G_0=\pi_{e-1}((A(M^\vee)^{\wedge n})_{hG}),\qquad
+ G_1=\pi_e((AM^{\wedge n})_{hG}).
+\]
+Map $c^{(0)}$ to $G_0$ using $\Sigma^e Z\to A$ and $U\to (M^\vee)^{\wedge n}$. Replace $(M^\vee)^{\wedge n}$ by its quotient $D_{\le1}$ by the cells with two or more bottom factors. The one-bottom column is induced from the stabilizer $H$ of a marked letter. Our class comes from $z_1\in\pi_e(A_{hH})$ with transfer $\gamma'$ by the coordinate calculation. The relevant exact sequence is
+\[
+     \pi_e(A_{hG})\xrightarrow{\,q\,\tr_H^G\,}
+       \pi_e(A_{hH})\longrightarrow
+       \pi_{e-1}\big((A D_{\le1})_{hG}\big).
+\]
+Indeed, projecting all factors except the marked one onto their top cells gives an $H$-map of the two-column filtration to that of $M^\vee$. On top it is the identity and below it selects the marked component. Thus the boundary corresponds under coinduction to $q$ times the identity, inducing the stated transfer. Since $3^uG_0=0$, exactness and transitivity give $3^u\gamma'\in q\Lambda_\infty^+$.
+
+Let $\bar c$ be the transfer of $c^{(1)}$ after collapse. Nonequivariantly $q\bar c=\xi^\vee$. Indeed $q$ kills $M^\vee$ by the calculation in \S\ref{sec:reduction}. Thus $q\bar c$ comes from $\Sm$ in the triangle
+$\Sm\to D_{\rm SW}W\to\Sigma(M^\vee)^{\wedge n}$. Each coordinate from the sphere is $q$ and each coordinate of $\bar c$ is 1, so the preimage is 1.
+
+For $z\in\pi_e(A_{hG})$, lift $3^u z$ to $z_0\in\pi_e((AW)_{hG})$ using $3^u G_1=0$. Its norm gives a coherent $G$-map $S^e\to AW$. Restrict to $E$ and pair with $c^{(1)}$ by evaluation, retaining $K$. Transfer gives $y\in\Lambda_K^+$ with
+\[
+              qy=(1\wedge\xi)_*\tr z_0=3^u\tr z
+\]
+by naturality. The equality for $\bar c$ is used only after transfer. Hence $3^u\Lambda_\infty^+\subset q\Lambda_K^+$. Composing the two inclusions and then removing torsion proves Proposition~\ref{prop:force}.\hfill$\square$
+
+\section{Vanishing in the lower layers}\label{sec:gap}
+We turn to Proposition~\ref{prop:real}. The possible incoming boundary
+at the $n$th layer has source one degree above the group we wish to retain.
+We choose suspensions for which the lower layers have no Adams classes in
+that stem up to any prescribed finite filtration.
+
+Fix $T=\Sigma^{i+1}M Q_{<m_0}$, $i=0$ or $1$, and put $c=e+i$. From now on $b$ denotes a suspension degree. Cohomology has coefficients in $\F$.
+
+\begin{gaplemma}
+For each $r\ge0$ and each positive integer $q'$ there are arbitrarily large multiples $b$ of $q'$ such that
+\begin{equation}
+  \Ext_{\Ao}^{a,nb+c+1+a}(H^*\Li_j(\Sigma^b T),\F)=0
+                      \qquad(1\le j<n,\ 0\le a\le r).\label{eq:vanishing}
+\end{equation}
+\end{gaplemma}
+
+\step{A degree bound}
+Let $\wt(t)$ be the least number of signed powers of 3 summing to $t$. In the reduced power algebra $\mathcal P$ halve degrees. On $P=\F[x_1,\ldots,x_v]$, $|x_j|=1$, the total power $\mathcal P_z=\sum z^j\mathcal P^j$ sends $x$ to $x+zx^3$. Let $M'$ be finitely generated over $P$ with a compatible Cartan action and $\mathcal P^j m=0$ for $j>|m|+C$ with fixed $C$. For a list of nonzero linear forms, with repetitions, put $f=\prod_{\lambda\in I}\ell_\lambda^{3^{b_\lambda}}$, $b_\lambda\ge0$. Twisting by $fP\otimes_P-$ is exact, with formal generator $f$. We claim
+\begin{equation}
+ \Tor^{\mathcal P}_a(\F,fP\otimes_P M')_t\ne0
+ \ \Longrightarrow\
+ t=\sum_{\lambda\in I'}3^{b_\lambda}+\epsilon,\qquad
+ I'\subseteq I,\quad\wt(\epsilon)\le C(M',a).\label{eq:ternary}
+\end{equation}
+The bound is independent of the list. Induct first on $v$ in all homological degrees, then on $a$. Fixed shifts only change the bound.
+
+For $v=0$ filter the finite module by degree and apply the digit argument below directly to $P=\F$. Assume $v>0$ for the reduction to $M'=P$. Write $\Delta_v$ for the product of all nonzero linear forms. If $\Delta_v^N M'=0$, filter by images of successive partial products. They are stable since $\mathcal P_z\ell=\ell(1+z\ell^2)$. Each quotient lives on a hyperplane. Restrict the twisting forms to it, counting a vanishing form as a pure shift $3^{b_\lambda}$. Apply induction on $v$.
+
+In general shift $M'$ by a fixed amount to ensure nonnegative degrees and instability, double degrees and give it zero Bockstein. Then $H_v\otimes_P M'$ for $H_v=H^*(B\F^v)=P\otimes\Lambda(e_1,\ldots,e_v)$ is unstable and finite modulo $H_v^{>0}$. By the theorem of Lannes and Zarati \cite[Thm.~2.1]{LZ}, it maps to $H_v\otimes N$ for finite $N$ by a map becoming invertible on inverting $\Delta_v$. Quotient by the exterior generators, preserving reduced powers and localization, then take even degrees and halve. The resulting map $M'\to P\otimes N'$ has kernel and cokernel killed by powers of $\Delta_v$ by finite generation. After twisting, the two exact sequences through the image reduce~\eqref{eq:ternary} to the kernel in degree $a$, the cokernel in degree $a+1$, and the free term in degree $a$. The first two have just been handled. Filter $N'$ by degree to reduce to $M'=P$.
+
+\step{One ternary digit}
+Let $Q_i$ be dual to $\xi_{i+1}$, $i\ge0$. These primitives generate a normal Hopf subalgebra $E'=\bigotimes_i\F[Q_i]/Q_i^3$ with quotient $\bar{\mathcal P}$ dual to $\F[\xi_i^3]$. Indeed Milnor's coproduct \cite{Mil} projected on the first digit on the left translates each $\xi_i$ by a cube-zero variable. Separating first digits from cubes gives cofreeness. Normality also follows from
+\begin{equation}
+         \operatorname{ad}(\mathcal P_z)Q_i=Q_i+z^{3^{i+1}}Q_{i+1}.\label{eq:adjoint}
+\end{equation}
+Check on $x$, which detects primitives, since $Q_ix=x^{3^{i+1}}$ and $\mathcal P_z^{-1}x-x$ is a series of cubes. Use change of rings
+\[
+  \Tor^{\bar{\mathcal P}}_u(\F,\Tor^{E'}_l(\F,fP))
+              \ \Longrightarrow\ \Tor^{\mathcal P}_{u+l}(\F,fP).
+\]
+The inner bar carries conjugation on algebra factors and the usual action on coefficients. Indeed resolving the last factor by a free $\mathcal P$-resolution gives equivariant augmentations both to the bar and to the $E'$-coinvariants of the resolution, free over $\bar{\mathcal P}$, by the group-like Cartan formula. For the outer Tor, separate degrees $3t'+e$, $e=0,1,2$. On $t'$ the quotient is again $\mathcal P$ with $\mathcal P^{3j}$ playing the role of $\mathcal P^j$.
+
+Over $R'=\F[y_1,\ldots,y_v]$, $y_j=x_j^3$, the $Q_i$ are linear derivations with $Q_i x_j=y_j^{3^i}$. Write $f=f_0g^3$ by grouping identical single factors in triples. There are finitely many $f_0$ since each multiplicity is at most two. The twist $g^3$ passes through the inner bar over $R'$ and becomes $g$ on regrading. Each subsum from $g$, multiplied by 3, is a subsum from $f$ since the triples are disjoint.
+
+For $l=0$ project to the coefficient of $\prod x_j^2$ in the digit basis of $P$ over $R'$. This gives
+\[
+                  \Tor^{E'}_0(\F,f_0P)\longrightarrow\Sigma^{2v}R'.
+\]
+It kills derivatives and respects operations since $x_j\mapsto x_j+zy_j$ never raises a digit. Inverting $\Delta_v(y)$ makes $f_0P=P$ and the Moore matrix $(y_j^{3^i})_{0\le i<v}$ invertible. Its determinant is the product of representatives of all lines up to a unit by divisibility, degree and leading term. Thus the $Q_i$ span all partial derivatives, whose images sum to the kernel of projection. The kernel and cokernel before localization are finitely generated $\Delta_v(y)$-torsion modules, unstable up to a fixed shift after regrading by the Cartan bound. They range over a finite list and are handled by induction on $v$. In rank zero this projection is the identity. The only repeating case is
+\begin{equation}
+                  t=2v+3t',\qquad \Tor^{\mathcal P}_a(\F,gP)_{t'}\ne0 .\label{eq:recursion}
+\end{equation}
+
+For $l>0$ use the additive polynomial
+\[
+ \prod_{\lambda\in\F^v}(U+\lambda\cdot y)=U^{3^v}+\sum_{j<v}d_j U^{3^j},
+                    \qquad d_0=\Delta_v(y).
+\]
+Adjoining a vector $w$ to a subspace replaces its polynomial $P_0(U)$ by $P_0(U)^3-P_0(w)^2P_0(U)$, proving additivity. For $v=0$ set $d_0=1$ and $w_h=Q_h$. Otherwise keep $Q_0,\ldots,Q_{v-1}$ and replace higher generators by
+\[
+ w_h=Q_h+\sum_{j<v}d_j^{3^{h-v}}Q_{h-v+j},\qquad h\ge v .
+\]
+This is a triangular change of truncated generators over $R'$. The polynomial and Moore determinant show that the $w_h$ form a basis of the kernel of the action of the span of primitives on $P$. Conjugation together with the coefficient action preserves that kernel, and
+\begin{equation}
+       \mathcal P_z w_h=
+       \left(\frac{\mathcal P_zd_0}{d_0}\right)^{3^{h-v}}w_h
+                                     +z^{3^{h+1}}w_{h+1}.\label{eq:dickson}
+\end{equation}
+Indeed~\eqref{eq:adjoint} uses only indices from $h-v$ to $h+1$. A lowest $w_j$ with $j<h$ would have an uncancelled $Q_{j-v}$, and a highest $w_j$ with $j>h+1$ an uncancelled $Q_j$. Compare the two extreme coefficients. The ratio is polynomial by the linear factors of $d_0$.
+
+Use the relative bar over $R'$ of $R'\otimes E'$ with coefficients $f_0P$. Moving scalars to the last factor identifies it with the ordinary bar compatibly with operations. Assign $w_h$ filtration $h+1$ additively, with larger values deeper. Equations~\eqref{eq:adjoint} and~\eqref{eq:dickson} preserve this filtration. The differential preserves the entire multidegree since the $w_h$ act trivially on coefficients. Thus the splitting by multidegree over $R'$ passes to homology. On the associated graded, low generators transform modulo the $w_h$, and high ones by the diagonal term of~\eqref{eq:dickson}.
+
+The bar shuffle from the tensor product of the low bar and the one-generator bars is a quasi-isomorphism preserving multidegrees and these actions. Indeed it compares free resolutions lifting the identity, whose tensor product is exact by splitting over $R'$. The high factors have free homology over $R'$ by periodic resolutions, hence introduce no further Tor. The filtrations are finite in each internal degree, also in the outer bar.
+
+For homological degree $l_h$ the multiplicity of $w_h$ is $a_h=3\lfloor l_h/2\rfloor+(l_h\bmod2)$. For $\sum l_h\le l$ the low bar contributes a finite list of finitely generated $R'$-modules, since its algebra is finite over $R'$. On a finite module generating set of each low bar term operations have bounded index by~\eqref{eq:adjoint} and substitution for $Q_v$ modulo $w_v$. By Cartan the bound in degree $t$ is $t+C_l$. Since the quotient uses $\mathcal P^{3j}$ in degree $3t'+e$, regrading gives instability up to fixed shift.
+
+Besides $g^3$, the diagonal coefficients twist by $\prod d_0^{a_h3^{h-v}}$. The remaining shift before regrading is
+\[
+ \sum_h a_h\big(3^{h+1}-1-3(3^v-1)3^{h-v}\big)
+                      =\sum_h a_h(3^{h-v+1}-1).
+\]
+It has weight at most $2\sum a_h\le6a$. Separate this shift before regrading. At most $3a(3^v-1)$ powers have been added to the list for $g$, so induction in degree $u=a-l<a$ applies. All extra subsums and residues give bounded weight. Finally~\eqref{eq:recursion} strictly decreases every positive internal degree, even at rank zero. At zero use the empty subsum. After $j$ repetitions the total added shift $v(3^j-1)$ has weight at most $2\wt(v)$, and the selected groups of indices remain disjoint. This gives a uniform bound in~\eqref{eq:ternary}.
+
+\step{Restoring the Bockstein}
+In ordinary degrees we obtain
+\begin{equation}
+ \Tor^{\Ao}_a(\F,fH_v)_t\ne0
+   \ \Longrightarrow\ t=\sum_{\lambda\in I'}2\cdot3^{b_\lambda}+\epsilon,
+              \qquad \wt(\epsilon)\le C(v,a).\label{eq:fulltor}
+\end{equation}
+Filter by increasing exterior degree since $\beta e_i=x_i$. On the resulting shifts of $fP$ the normal exterior algebra of odd Milnor primitives $Q'_j$ acts trivially. In change of rings the inner Tor is $fP$ tensored with divided powers on those primitives by periodic resolutions and bar shuffle. Conjugation sends $Q'_j$ to $Q'_j+z^{3^j}Q'_{j+1}$ by evaluation on $e_1$. Filtering by index sum leaves shifts by sums of at most $a$ degrees $2\cdot3^j-1$. Apply~\eqref{eq:ternary} to the outer Tor and double degrees. All the extra shifts have bounded weight.
+
+\begin{proof}[Proof of the vanishing lemma]
+Write $b=b_*+b'$ with $b_*$ a fixed positive multiple of $q'$ and $b'=\sum_{\alpha=1}^L3^{v_\alpha}$ with distinct exponents. For $j<n$ and $a\le r$ every possible internal degree of the Ext in~\eqref{eq:vanishing} is a subsum of $j$ copies of this list plus an error of bounded weight independent of the list. We can use Tor by degreewise bar duality.
+
+First consider $\Li_j(S^m)$ for $m=u b'+w$, with $u,w\ge1$ fixed. For odd $m$ we also allow $w=0$. In odd dimensions only $j=3^h$ occur \cite[Thm.~1.3.5]{AC}. For $h>0$, $\Sigma^h\Li_j(S^m)$ after completion is a retract of the Thom spectrum of $m$ copies of the real regular representation of $\F^h$
+\cite[Cor.~9.6]{AD}. Its ambient Thom cohomology is $\Sigma^m(\prod_\ell\ell)^m H_h$, with one form per pair of opposite nonzero characters. Indeed remove the trivial line and use the zero section, which multiplies by the Euler class injectively. By~\eqref{eq:fulltor} this needs at most $2u(j-1)/2+u=ju$ copies of the list, including the trivial shift. For $j=1$ use~\eqref{eq:fulltor} at rank zero. For even $m$ use the layer EHP sequence before periodic localization
+\cite[proof of Thm.~4.22]{H}
+\[
+ \Li_j(S^{m-1})\longrightarrow\Sigma^{-1}\Li_j(S^m)
+                      \longrightarrow\Sigma^{-1}\Li_{j/2}(S^{2m-1}),
+\]
+with zero last term for odd $j$. The outer terms have disjoint possible arities $3^h,2\cdot3^h$. The second branch uses $(j/2)2u=ju$ copies.
+
+Filter the smash power of $T$ by total cell dimension. Its cell differential vanishes modulo 3, so the filtration of $H\wedge T$ splits over $H=\HH$. Tensoring the same splitting in all factors respects permutations. Extension of scalars is symmetric monoidal and commutes with homotopy orbits. Thus after the derivative and orbits we have short exact sequences of Steenrod modules in cohomology. For the graded wedge of spheres, spectral Hilton--Milnor \cite[Cor.~5.13]{AB} gives, in arity $j$, summands
+$\Li_{j/u}(S^{ub'+w})$ for words of length $u\mid j$, with $w=1+\sum_{\alpha=1}^u(d_\alpha-1)$ for cell dimensions $d_\alpha$ of $\Sigma^{b_*}T$. This follows by desuspending the inputs once for the Lie operad and suspending the output once. Thus $j$ copies suffice by exactness.
+
+Absorb the finitely many $nb_*+c+1+a$ into the weight bound $N'$. Failure of~\eqref{eq:vanishing} would give
+\[
+        \wt\Big(\sum_{\alpha=1}^L h_\alpha3^{v_\alpha}\Big)\le N',
+                   \qquad 1\le n-j\le h_\alpha\le n.
+\]
+Write $q'=3^\alpha q_0$, $3\nmid q_0$. Choose $L>N'$ divisible by $q_0$, and $g$ with $3^g>2(N'+n+1)$ and $3^g\equiv1\bmod q_0$. Put $v_j=(M+2j)g$ for arbitrarily large $M\ge\alpha$. Then $q'\mid b'$. In any signed expression of length $\le N'$ one interval $[v_j-g,v_j+g)$ misses all exponents. Divide by $3^{v_j}$ and discard multiples of $3^g$. Our sum leaves $h_j+\delta$ with $0\le\delta\le n/(3^{2g}-1)<1$. The signed expression leaves absolute value at most $N'/3^g<1/2$. The difference lies strictly between 0 and $3^g$, a contradiction proving~\eqref{eq:vanishing}.
+\end{proof}
+
+\section{Survival in the Goodwillie tower}\label{sec:survival}
+Keep $T$ and $c$ from \S\ref{sec:gap}. Let $d_0$ be the bottom cell dimension of $T$ and put
+\[
+    B=b+d_0,\qquad k=nb+c+1,\qquad L_j(b)=\Li_j(\Sigma^bT).
+\]
+For large $b$ choose a $(B-1)$-connected space $Y_b$ with $\Sigma^\infty Y_b\simeq\Sigma^bT$. Such realizations exist by Freudenthal, since the width of the cell range of $T$ is fixed.
+
+\begin{survivallemma}
+For arbitrarily large $b$ there is an injection
+\begin{equation}
+                       \pi_c\Li_n(T)\hookrightarrow\pi_{k-1}Y_b .\label{eq:survival}
+\end{equation}
+\end{survivallemma}
+
+Put $H=\HH$. Call a map homologically trivial if it induces zero on reduced mod 3 homology. For spectra this means it becomes null over $H$, since complexes over a field split. In particular, for $J=\fib(\Sm\to H)$ all transitions $J^{j+1}\to J^j$ are homologically trivial since $H\to H\wedge H$ splits. Powers here are smash powers.
+
+\step{Fix the depth before $b$}
+The bounded-below finite-type spectrum $\Li_n(T)$ is rationally trivial. Its Postnikov section through $c$ is a finite extension of shifts of $H$, by refining the finite 3-groups. Precomposition by a homologically trivial map kills maps into any shift of $H$. Lifting through the extension, for $a$ larger than its length we get
+\begin{equation}
+                  \pi_c(J^a\Li_n(T))\longrightarrow\pi_c\Li_n(T)
+                        \quad\text{zero}.\label{eq:depth}
+\end{equation}
+The only change in $\Sigma^{-nb}L_n(b)$ is a twist by $b(\rho_n-n\mathbf1)$ over $B\Sigma_n$. A base cell of dimension $v$ contributes from degree $nd_0+1-n+v$, also after smashing with the connective $J^a$. Keep the finite skeleton through the last $v$ with this bound $\le c+1$. There $\rho_n-n\mathbf1$ has finite order $q'$ in reduced $KO$ since the group is finitely generated and the rational Pontryagin character restricts from the classifying space of a finite group, where it vanishes. For $q'\mid b$ one stable trivialization identifies both sides of~\eqref{eq:depth} and their map with the shifted ones in degree $k-1$.
+
+\step{One principal fibration}
+Set $h=n+2$. Consider $F=\fib(Y\to\Omega^\infty\Sigma L)$ with $Y$ $(B-1)$-connected and $L$ of finite type starting in degree $B$ or higher. Fix a length $l$ and put $m=h^2l$. Suppose $k+l+1<(h-1)B$, as holds for large $b$. We show that length $m+1$ on $\pi_kY$ implies length $l$ on $\pi_kF$, where length counts successive homologically trivial maps between $(B-1)$-connected spaces through which each class factors. We require
+\[
+ \Ext_{\Ao}^{s,k+s}(H^*L,\F)=0\quad(0\le s<m).
+\]
+The one extra step has a specific use. For $T_j=\cof(J^j\to\Sm)$ the vanishing gives
+\begin{equation}
+                   \pi_k(T_{m+1}L)\longrightarrow\pi_k(T_m L)
+                              \quad\text{zero}.\label{eq:truncation}
+\end{equation}
+Filter $T_{m+1}L$ by $\cof(J^{m+1}\to J^s)L$. The layers $HJ^sL$ for $0\le s\le m$ give the Adams cobar differential, including the one out of column $m-1$. Thus in stem $k$ only the last column can survive the second page, and its filtration subgroup dies under projection.
+
+For $x\in\pi_kF$ choose a factorization of its projection through
+$Y_{m+1}\to\cdots\to Y_0=Y$ as above. Lift the stable adjoint of the classifying map successively to $\Sigma^\infty Y_j\to\Sigma J^jL$, since precomposition kills its image in the next $H$-module quotient. Form the compatible fibre sequences
+\[
+ F_j=\fib(Y_j\to\Omega^\infty\Sigma J^jL)
+       \longrightarrow E_j=Y_j\times^h_Y F\longrightarrow\Omega^\infty(T_jL).
+\]
+Indeed the last space is the fibre of the map between classifying targets. A lift of the projection together with $x$ gives a class in $\pi_k E_{m+1}$. Its image in $\pi_k E_m$ lifts to $\pi_k F_m$ by~\eqref{eq:truncation}. This keeps the chosen null homotopy in the original target.
+
+We check that $h^2$ successive transitions of the $F_j$ kill homology through $k+l$. For $V=\Sigma J^jL$, the convergent reduced tower of $\Sigma^\infty\Omega^\infty V$ has layers $(V^{\wedge t})_{h\Sigma_t}$ \cite[\S1.1]{KM}. Only the first $h$ stages matter through $k+l+1$ by connectivity. Each transition is zero on layer homology by taking symmetric powers of a null map over $H$. It therefore lowers the homology filtration, so $h$ transitions kill homology of the classifying targets in this range.
+
+For a fibre of $Y'\to Z'$ with connectivities $B-1,B$, the normalized Eilenberg--Moore terms \cite[\S12]{EM} are $H_*(Y')\otimes\widetilde H_*(Z')^{\otimes t}$ shifted by $-t$, with unreduced first factor. Simple connectivity gives convergence. Total degree is at least $tB$ and each $Z'$-degree is at most the total plus one. Thus through $k+l$ there are at most $h$ lengths, and a block of $h$ maps kills every positive-degree term, including length zero. Taking $h$ such blocks proves the assertion.
+
+Group the $m$ transitions into $l$ maps $W_l\to\cdots\to W_0=F$. For $j>0$ take the $(k+l-j)$-skeleton of $W_j$, using cellular maps and no positive cells below $B$. Each target retains one dimension more than its source, hence its homology is unchanged in all source degrees. The maps are now homologically trivial and the class still lifts by cellular approximation.
+
+\begin{proof}[Proof of the survival lemma]
+The principal fibrations of the identity tower are
+\[
+       P_jY_b\longrightarrow P_{j-1}Y_b\longrightarrow\Omega^\infty\Sigma L_j(b)
+\]
+by Goodwillie's delooping theorem \cite[Thm.~2.1 and Lemma~2.2]{G}. The layers start in degree $j(B-1)+1$. Starting at length $a$ on $P_{n-1}$, iterate $l\mapsto h^2l+1$ backwards to $P_0=*$. These lengths are fixed. Apply~\eqref{eq:vanishing} with the largest one and $q'$ from~\eqref{eq:depth}, taking $b$ large. Induction up the tower gives length $a$ on $\pi_kP_{n-1}Y_b$.
+
+Lift the adjoint of the last classifying map along these $a$ arrows. The boundary factors on each class through $\pi_{k-1}(J^aL_n(b))\to\pi_{k-1}L_n(b)$, zero by~\eqref{eq:depth}. Exactness now gives
+\[
+                  \pi_c\Li_n(T)\cong\pi_{k-1}L_n(b)
+                  \hookrightarrow\pi_{k-1}P_nY_b\cong\pi_{k-1}Y_b.
+\]
+The first identification uses the chosen trivialization. The last follows from convergence on simply connected spaces \cite[Example~1.1.18]{AC} since $(n+1)(B-1)+1>k$. This proves~\eqref{eq:survival}.
+\end{proof}
+
+\section{Loop retracts of the four-cell complex}\label{sec:shifts}
+It remains to realize the suspensions selected in \S\ref{sec:survival}.
+We show that every sufficiently high suspension of $M Q_{<m_0}$
+has a realization whose loop space is a retract of $\Omega X$.
+
+\step{The James filtration}
+For a spectrum $V$ write $V_\pm$ for the images of $(1\pm\tau)/2$ on $V^{\wedge2}$. Put $m=m_0-1=2r$. We first split $Q_{<m_0}$ off $C_+^{\wedge r}$.
+
+Let $x,y$ be the homology basis of $C$ in degrees 0 and 4. The projection $C^{\wedge2}\to C_-\simeq S^4$ is a perfect alternating pairing, since the projection of $xy$ generates the only homology group of $C_-$, giving the equivalence by Hurewicz. Its adjoint $C\to\Sigma^4D_{\rm SW}C$ is therefore an equivalence. Write $d_C$ for its inverse. Let $\mu:C^{\wedge m}\to Q_{<m_0}$ be James multiplication and $p$ the plus projection on consecutive pairs. Consider
+\[
+ \Sigma^{4m}D_{\rm SW}Q_{<m_0}
+   \xrightarrow{\ \Sigma^{4m}D_{\rm SW}\mu\ }
+    (\Sigma^4D_{\rm SW} C)^{\wedge m}
+   \xrightarrow{\ d_C^{\wedge m}\ } C^{\wedge m}
+   \xrightarrow{\ p\ } C^{\wedge m}\xrightarrow{\ \mu\ } Q_{<m_0}.
+\]
+Each word with $j$ letters $y$ multiplies to the weight-$j$ generator $u_j$. The first two arrows take $u_j^\vee$ to the sum of all words with $m-j$ letters $y$, up to a common sign. The projector fixes this sum, so the composite gives $\pm\binom mj u_{m-j}$. These coefficients are units by $(1+t)^m\equiv\sum_{j=0}^m(-t)^j\bmod3$, since $m+1$ is a power of 3. Thus the composite is an equivalence factoring through $C_+^{\wedge r}$.
+
+\step{The two summands}
+Let $U=P^3(q)\wedge\HP$, a suspension with $\Sigma U=X$ and $\Sigma^\infty U=\Sigma^6 M C$. We have
+\[
+ M_+\simeq M,\qquad M_-\simeq\Sigma M .
+\]
+Indeed for $\partial y=qx$ the plus chains have basis $xx,xy+yx$ with boundary $2q$, the minus chains $xy-yx,yy$ with boundary $\pm q$. Realize the bottom classes by Hurewicz, extending over the Moore relation in both cases. These homology equivalences give
+\[
+         (\Sigma^\infty U)_-\simeq
+           \Sigma^{12}(M_+C_-\vee M_-C_+)
+             \simeq\Sigma^{16}M\vee\Sigma^{13}MC_+ .
+\]
+The total cell filtration on $C^{\wedge2}$ gives cells of $C_+$ in dimensions $0,4,8$. The square $U^{\wedge2}$ lies in dimensions $12$ through $22=2\cdot12-2$. By Freudenthal, the summands and the retraction maps are realized by spaces $A',B'$ and maps between their wedge and the square. Indeed cells may be attached successively in this range and stabilization is bijective on maps. The resulting projector realizes $(1-\tau)/2$, so its telescope is $A'\vee B'$. By Wu's splitting \cite[Thm.~1.6]{W} applied to the suspension $U$ at weight 2, $\Omega\Sigma(A'\vee B')$ is a retract of $\Omega X$.
+
+\step{All large shifts}
+For every $l\ge1$ the word $x^ly^r$ is Lyndon for $x<y$. Hilton--Milnor therefore gives a retract
+$\Omega\Sigma((A')^{\wedge l}\wedge(B')^{\wedge r})$ of $\Omega X$. The space inside the loops has spectrum
+\[
+       \Sigma^N M^{\wedge(l+r)} C_+^{\wedge r},\qquad N=1+16l+13r .
+\]
+Using $M^{\wedge2}\simeq M\vee\Sigma M$ and the preceding retraction gives retracts $\Sigma^{N+j}M Q_{<m_0}$ for $0\le j\le l+r-1$. The bottom dimension is at least $N$ and the top at most $N+l+9r\le2N-2$, so these too are realized by Freudenthal. For fixed $r$ the intervals start 16 apart and have length $l+r$. They cover all large shifts.
+
+\begin{proof}[Proof of Proposition~\ref{prop:real}]
+For $i=0,1$ take $b$ as in~\eqref{eq:survival} large enough that $b+i+1=N+j$ in such an interval. The realized retract is $Y_b$ for $T=\Sigma^{i+1}M Q_{<m_0}$. Its loop space is a retract of $\Omega X$. Hence
+\[
+          G_i=\pi_{e+i}\Li_n(T)
+            \hookrightarrow\pi_{nb+e+i}Y_b
+            \hookrightarrow\pi_{nb+e+i}X_{(3)}
+            =\pi_{nb+e+i}X .
+\]
+Here the last equality uses the fact that $\pi_*X$ is already $3$-local.
+The suspensions for the two values of $i$ can be chosen independently.
+\end{proof}
+
+
+\clearpage
+\begin{thebibliography}{IKMS}
+\setlength{\itemsep}{5pt plus 1pt minus 1pt}
+
+\bibitem[AB]{AB}
+G. Arone and L. Brantner,
+\href{https://arxiv.org/abs/1801.01491v3}{\emph{The action of Young subgroups on the partition complex}},
+arXiv:1801.01491v3 (2021).
+
+\bibitem[AC]{AC}
+G. Arone and M. Ching,
+\href{https://mching.people.amherst.edu/Work/handbook-article.pdf}{\emph{Goodwillie calculus}},
+in \emph{Handbook of Homotopy Theory}, Chapman \& Hall/CRC, 2020, Chapter~1.
+
+\bibitem[AD]{AD}
+G. Z. Arone and W. G. Dwyer,
+\href{https://doi.org/10.1112/S0024611500012715}{\emph{Partition complexes, Tits buildings and symmetric products}},
+Proc. London Math. Soc. (3) \textbf{82} (2001), 229--256.
+
+\bibitem[B]{B}
+J. Beardsley,
+\href{https://arxiv.org/abs/1708.09486}{\emph{Topological Hochschild homology of $X(n)$}},
+arXiv:1708.09486 (2017).
+
+\bibitem[EM]{EM}
+S. Eilenberg and J. C. Moore,
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/eilenberg-moore66.pdf}{\emph{Homology and fibrations I. Coalgebras, cotensor product and its derived functors}},
+Comment. Math. Helv. \textbf{40} (1966), 199--236.
+
+\bibitem[G]{G}
+T. G. Goodwillie,
+\href{https://doi.org/10.2140/gt.2003.7.645}{\emph{Calculus III. Taylor series}},
+Geom. Topol. \textbf{7} (2003), 645--711.
+
+\bibitem[H]{H}
+G. Heuts,
+\href{https://arxiv.org/abs/1803.06325v2}{\emph{Lie algebras and $v_n$-periodic spaces}},
+arXiv:1803.06325v2 (2020).
+
+\bibitem[IKMS]{IKMS}
+V. Ionin, A. Kuzminskiy, R. Mikhailov and A. Semidetnov,
+\emph{A counterexample to Barratt's conjecture}, manuscript, 2026.
+
+\bibitem[KM]{KM}
+N. J. Kuhn and J. B. McCarty,
+\href{https://arxiv.org/abs/1109.3694v3}{\emph{The mod 2 homology of infinite loopspaces}},
+arXiv:1109.3694v3 (2013).
+
+\bibitem[LZ]{LZ}
+J. Lannes and S. Zarati,
+\href{https://www.numdam.org/item/10.24033/bsmf.2256.pdf}{\emph{Th\'eorie de Smith alg\'ebrique et classification des $H^*V$-$\mathcal U$-injectifs}},
+Bull. Soc. Math. France \textbf{123} (1995), 189--223.
+
+\bibitem[L]{L}
+J. Lurie,
+\href{https://people.math.harvard.edu/~lurie/252xnotes/Lecture8.pdf}{\emph{The Adams spectral sequence}},
+Math 252x, Lecture 8, Harvard University, April 27, 2010.
+
+\bibitem[M]{Mil}
+J. Milnor,
+\href{https://doi.org/10.2307/1969932}{\emph{The Steenrod algebra and its dual}},
+Ann. of Math. (2) \textbf{67} (1958), 150--171.
+
+\bibitem[N]{N}
+J. Neisendorfer,
+\href{https://people.math.rochester.edu/faculty/jnei/mooreexp.pdf}{\emph{Odd primary exponents of Moore spaces}}, preprint.
+
+\bibitem[R]{R}
+D. C. Ravenel,
+\href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/mu.html}{\emph{Complex Cobordism and Stable Homotopy Groups of Spheres}},
+2nd ed., AMS Chelsea, Providence, RI, 2003.
+
+\bibitem[Th]{Th}
+S. Theriault,
+\href{https://doi.org/10.4153/S0008439523000930}{\emph{Moore's conjecture for connected sums}},
+Canad. Math. Bull. \textbf{67} (2024), 516--531.
+
+\bibitem[W]{W}
+J. Wu,
+\href{https://arxiv.org/abs/math/9510209}{\emph{On combinatorial calculations for the James--Hopf maps}},
+arXiv:math/9510209 (1995).
+
+\end{thebibliography}
+\end{document}
